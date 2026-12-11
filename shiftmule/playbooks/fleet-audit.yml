@@ -1,9 +1,9 @@
-# Local81 playbook — read-only observation of the second highway.
-# Local81 is agentless (SSH + rsync); quasimodo needs nothing installed for this.
+# ShiftMule playbook — read-only observation of the second highway.
+# ShiftMule is agentless (SSH + rsync); quasimodo needs nothing installed for this.
 #
-# The controller (pop-os) is not a Local81 host: it has no sshd listening, so it
+# The controller (pop-os) is not a ShiftMule host: it has no sshd listening, so it
 # audits itself directly with `./bin/poplab audit`. This playbook covers the
-# remote half of the fleet only. See local81/README.md.
+# remote half of the fleet only. See shiftmule/README.md.
 name: fleet-audit
 description: Read-only inventory + poplab audit of quasimodo. Safe to run on a schedule.
 hosts:

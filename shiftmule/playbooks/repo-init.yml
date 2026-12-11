@@ -1,10 +1,10 @@
-# Local81 playbook — create the GitHub repos for the quasimodo-resident codebases.
+# ShiftMule playbook — create the GitHub repos for the quasimodo-resident codebases.
 #
 # ONE-TIME. After this, repo-sync.yml keeps them current.
 #
 # Publishing is not reversible. A public repo is forked, cached and scraped within
 # minutes; deleting it later does not retract what was taken. So every push here is
-# gated by local81/repo-guard.sh, and the guard runs in the SAME shell command as
+# gated by shiftmule/repo-guard.sh, and the guard runs in the SAME shell command as
 # the push — not as an earlier task whose result could go stale between the check
 # and the act.
 #
@@ -59,7 +59,7 @@ tasks:
         d="/app/$r"
         [ -d "$d" ] || continue
         printf '\n######## %s ########\n' "$r"
-        NO_COLOR=1 /app/poplab/local81/repo-guard.sh "$d" --{{ visibility }} || rc_all=$?
+        NO_COLOR=1 /app/poplab/shiftmule/repo-guard.sh "$d" --{{ visibility }} || rc_all=$?
       done
       printf '\nworst guard exit: %s\n' "$rc_all"
       exit 0
@@ -86,7 +86,7 @@ tasks:
         d="/app/$r"
         if [ ! -d "$d" ]; then skipped="$skipped $r(absent)"; continue; fi
 
-        NO_COLOR=1 /app/poplab/local81/repo-guard.sh "$d" --{{ visibility }} >/dev/null 2>&1
+        NO_COLOR=1 /app/poplab/shiftmule/repo-guard.sh "$d" --{{ visibility }} >/dev/null 2>&1
         g=$?
         if [ "$g" -eq 1 ]; then
           blocked="$blocked $r(credentials)"; continue
@@ -130,4 +130,4 @@ tasks:
         Anything under "blocked" was NOT published. Read the gate output above,
         remove or gitignore what it found, and re-run. If a credential was already
         committed in history, rotate it — deleting the file does not unpublish it.
-        Next: install the nightly job — local81/systemd/install.sh --apply
+        Next: install the nightly job — shiftmule/systemd/install.sh --apply

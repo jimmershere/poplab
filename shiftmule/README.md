@@ -1,6 +1,6 @@
-# Local81 playbooks for poplab
+# ShiftMule playbooks for poplab
 
-Local81 is agentless (SSH + rsync), so the target needs nothing installed beyond
+ShiftMule is agentless (SSH + rsync), so the target needs nothing installed beyond
 a shell and sudo. These playbooks push the repo to `/opt/poplab` on the target and
 drive the same `bin/poplab` entrypoints a human would use.
 
@@ -28,8 +28,8 @@ playbooks above: automation key → key install → passwordless sudo (validated
 default, like everything else here.
 
 ```bash
-./local81/bootstrap-fleet.sh            # show every change, make none
-./local81/bootstrap-fleet.sh --apply    # commit; prompts once for the local sudo password
+./shiftmule/bootstrap-fleet.sh            # show every change, make none
+./shiftmule/bootstrap-fleet.sh --apply    # commit; prompts once for the local sudo password
 ```
 
 It reads a password from `~/quasi.env` for exactly one exchange — installing the
@@ -37,7 +37,7 @@ public key — via an `SSH_ASKPASS` helper, so the secret never reaches a comman
 line, the environment, or the log. Every connection after that is key-only under
 `BatchMode=yes`, which fails closed rather than falling back to a prompt.
 
-**The controller is not a Local81 host.** `pop-os` runs no `sshd`, so it audits
+**The controller is not a ShiftMule host.** `pop-os` runs no `sshd`, so it audits
 itself directly with `./bin/poplab audit`; the playbooks only ever run
 pop-os → quasimodo. Enabling a listener on the primary is a security decision,
 not a setup step.
@@ -64,7 +64,7 @@ to rewrite the range and rotate the secret.
 non-zero verdict.
 
 ```bash
-./local81/repo-guard.sh /app/portwright-studio --public
+./shiftmule/repo-guard.sh /app/portwright-studio --public
 ```
 
 | Exit | Verdict | Meaning |
@@ -128,20 +128,20 @@ same command as the push — not on a schedule of its own. A guard on its own
 schedule attests to a tree that has already changed by the time the push
 happens, which is worse than no guard, because it reads like assurance.
 
-`local81/systemd/` holds the units. They are **user** units, not system units:
+`shiftmule/systemd/` holds the units. They are **user** units, not system units:
 the push needs this account's `gh` token (`~/.config/gh/hosts.yml`) and SSH
 key/agent. A system unit runs as root, with root's `$HOME`, no `gh` auth and
 no `$SSH_AUTH_SOCK`, and every push fails.
 
 ```bash
-./local81/systemd/install.sh                    # dry run — prints every change
-./local81/systemd/install.sh --apply            # install + daemon-reload + enable --now
-./local81/systemd/install.sh --uninstall --apply  # stop, disable, delete
+./shiftmule/systemd/install.sh                    # dry run — prints every change
+./shiftmule/systemd/install.sh --apply            # install + daemon-reload + enable --now
+./shiftmule/systemd/install.sh --uninstall --apply  # stop, disable, delete
 ```
 
 | File | Role |
 |---|---|
-| `poplab-repo-sync.service` | `Type=oneshot`. Runs `bin/local81 run … repo-sync.yml --apply --yes`. |
+| `poplab-repo-sync.service` | `Type=oneshot`. Runs `shiftmule run … repo-sync.yml --apply --yes`. |
 | `poplab-repo-sync.timer` | `OnCalendar=*-*-* 02:30:00`, `Persistent=true`, `RandomizedDelaySec=30min`. |
 | `install.sh` | Installs into `~/.config/systemd/user/`. Dry run by default. |
 
@@ -181,29 +181,29 @@ dependency, `apt install python3-yaml`) and needs `ssh` and `rsync` on the
 controller. Nothing is installed on the target — that is what agentless means.
 
 ```
-local81 run <playbook.yml>   execute a playbook (DRY RUN unless --apply)
-local81 lint <playbook.yml>  validate structure, dialect and every {{ expr }}
-local81 hosts <playbook.yml> list the hosts a playbook targets
+shiftmule run <playbook.yml>   execute a playbook (DRY RUN unless --apply)
+shiftmule lint <playbook.yml>  validate structure, dialect and every {{ expr }}
+shiftmule hosts <playbook.yml> list the hosts a playbook targets
 ```
 
 Flags for `run`: `--host NAME`, `--var K=V` (repeatable), `--apply`, `--check`,
-`--yes`, `--quiet`. `local81 --help` prints the same block.
+`--yes`, `--quiet`. `shiftmule --help` prints the same block.
 
 ```bash
-./bin/local81 lint  local81/playbooks/poplab-audit.yml
-./bin/local81 hosts local81/playbooks/poplab-audit.yml --var N155_HOST=10.0.0.5 --var N155_USER=jimmer
-./bin/local81 run   local81/playbooks/poplab-audit.yml --var N155_HOST=10.0.0.5 --var N155_USER=jimmer
-./bin/local81 run   local81/playbooks/poplab-audit.yml --var N155_HOST=10.0.0.5 --var N155_USER=jimmer --apply
+shiftmule lint  shiftmule/playbooks/poplab-audit.yml
+shiftmule hosts shiftmule/playbooks/poplab-audit.yml --var N155_HOST=10.0.0.5 --var N155_USER=jimmer
+shiftmule run   shiftmule/playbooks/poplab-audit.yml --var N155_HOST=10.0.0.5 --var N155_USER=jimmer
+shiftmule run   shiftmule/playbooks/poplab-audit.yml --var N155_HOST=10.0.0.5 --var N155_USER=jimmer --apply
 ```
 
 ### Dry run is the default
 
-CLAUDE.md rule 1 applies to the orchestrator too. Without `--apply`, local81
+CLAUDE.md rule 1 applies to the orchestrator too. Without `--apply`, shiftmule
 **opens no socket at all**: it renders every template, resolves every `when:`,
 and prints the exact `ssh`/`rsync` argv it would have run. `--check` is accepted
 as an explicit spelling of the same thing.
 
-This is stricter than the poplab dispatcher on purpose. local81 cannot know
+This is stricter than the poplab dispatcher on purpose. shiftmule cannot know
 whether `shell: ./bin/poplab audit` mutates the target, so it treats *every*
 remote command as a mutation and refuses to run it without `--apply`. A
 read-only audit therefore still needs `--apply`; the dry run tells you what it
@@ -217,7 +217,7 @@ are abandoned, and the other hosts still run.
 ### Supported dialect
 
 Top level: `name` (required), `description`, `hosts`, `vars`, `tasks`. Anything
-else is a lint error — local81 does not quietly ignore keys it does not know.
+else is a lint error — shiftmule does not quietly ignore keys it does not know.
 
 Hosts are `{name, address, user}`; `user` defaults to `$USER`.
 
@@ -235,7 +235,7 @@ Task attributes: `name`, `register`, `become`, `ignore_errors`, `when`,
 
 `register: foo` captures `{{ foo.stdout }}`, `{{ foo.stderr }}`, `{{ foo.rc }}`
 for later tasks. `become: true` wraps the whole command in `sudo -n` — never a
-password prompt; if passwordless sudo is missing, local81 says exactly which
+password prompt; if passwordless sudo is missing, shiftmule says exactly which
 sudoers line to add. A command that already contains its own `sudo` still works,
 because the wrap is `sudo -n bash -c '<the whole thing>'`.
 
@@ -262,13 +262,13 @@ cannot be shadowed. `--var` and environment values are coerced, so
 Anything outside that grammar — a function call, a subscript, an unknown filter,
 a `{% %}` block — is a **lint error**, not an empty string. A referenced
 variable that is never supplied aborts the run and names itself; guard optional
-ones with `| default(...)`. `local81 run` lints before it does anything.
+ones with `| default(...)`. `shiftmule run` lints before it does anything.
 
 ### Environment
 
 | Var | Effect |
 |---|---|
-| `L81_SSH_KEY` | passed to ssh and rsync as `-i` |
+| `SHIFTMULE_SSH_KEY` | passed to ssh and rsync as `-i` |
 | `NO_COLOR` | disable colour, same contract as `lib/common.sh` |
 
 SSH is always invoked with `-o BatchMode=yes -o StrictHostKeyChecking=accept-new
@@ -276,7 +276,7 @@ SSH is always invoked with `-o BatchMode=yes -o StrictHostKeyChecking=accept-new
 
 ### Tests
 
-`tests/local81-smoke.sh` runs the whole suite offline — `ssh` and `rsync` are
+`tests/shiftmule-smoke.sh` runs the whole suite offline — `ssh` and `rsync` are
 shadowed by stubs on `PATH`, so it needs no target and no network. It lints every
-playbook in `local81/playbooks/`, proves a default run contacts nothing, and
+playbook in `shiftmule/playbooks/`, proves a default run contacts nothing, and
 proves unsupported expression forms fail lint. `tests/smoke.sh` invokes it.

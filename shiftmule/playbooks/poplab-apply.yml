@@ -1,4 +1,4 @@
-# Local81 playbook — plan, gate, apply, verify. Never applies without a plan first.
+# ShiftMule playbook — plan, gate, apply, verify. Never applies without a plan first.
 name: poplab-apply
 description: Plan -> confirm -> apply -> verify, with rollback instructions captured.
 hosts:

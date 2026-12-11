@@ -17,7 +17,7 @@ scripts/10..95         tuning modules (kernel cmdline, cpu/power, memory/zram, s
                        limits/inotify, oom, gpu/ai, media, hygiene, aggressive thermals)
 scripts/98-soak.sh     sustained-load test with clock/thermal sampling
 scripts/99-verify.sh   post-apply assertions, non-zero exit on drift
-local81/playbooks/     audit / apply / soak orchestration
+shiftmule/playbooks/     audit / apply / soak orchestration
 .github/workflows/ci.yml  shellcheck + smoke + real apply/idempotency/rollback + docs consistency
 docs/research/01..03   sourced research behind every knob
 ```

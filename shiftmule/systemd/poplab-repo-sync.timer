@@ -8,7 +8,7 @@
 
 [Unit]
 Description=Nightly poplab fleet repo sync
-Documentation=file:///app/poplab/local81/README.md
+Documentation=file:///app/poplab/shiftmule/README.md
 
 [Timer]
 # 02:30 local time, nightly.

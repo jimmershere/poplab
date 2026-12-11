@@ -1,4 +1,4 @@
-# Local81 playbook — push the /app workspace from the controller to quasimodo.
+# ShiftMule playbook — push the /app workspace from the controller to quasimodo.
 #
 # ############################  DIRECTION OF TRUTH  ###########################
 # This playbook pushes pop-os -> quasimodo with `delete: true`. rsync --delete

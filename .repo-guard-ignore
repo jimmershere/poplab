@@ -11,4 +11,4 @@ bin/local81
 tests/repo-guard-smoke.sh
 
 # Documentation that describes the patterns the guard looks for.
-local81/README.md
+shiftmule/README.md

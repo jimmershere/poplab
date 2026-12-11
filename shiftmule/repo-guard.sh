@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# local81/repo-guard.sh — decide whether a directory is safe to publish.
+# shiftmule/repo-guard.sh — decide whether a directory is safe to publish.
 #
 #   repo-guard.sh <dir> [--public|--private] [--quiet]
 #

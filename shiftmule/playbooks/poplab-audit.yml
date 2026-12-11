@@ -1,5 +1,5 @@
-# Local81 playbook — read-only audit of every poplab-managed host.
-# Local81 is agentless (SSH + rsync), so nothing needs installing on the target.
+# ShiftMule playbook — read-only audit of every poplab-managed host.
+# ShiftMule is agentless (SSH + rsync), so nothing needs installing on the target.
 name: poplab-audit
 description: Read-only system audit; collects the scored report back to the controller.
 hosts:

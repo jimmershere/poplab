@@ -1,4 +1,4 @@
-# Local81 playbook — sustained-load validation after a tuning change.
+# ShiftMule playbook — sustained-load validation after a tuning change.
 name: poplab-soak
 description: 15-minute all-core soak with clock/thermal sampling; flags throttling.
 hosts:
