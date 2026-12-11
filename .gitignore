@@ -1,7 +1,7 @@
 
-# local81 runner (python)
+# shiftmule runner (python)
 __pycache__/
 *.pyc
 
-# local81 fetched reports
+# shiftmule fetched reports
 reports/

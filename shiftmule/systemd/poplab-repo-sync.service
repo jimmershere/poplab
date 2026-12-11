@@ -16,8 +16,8 @@
 
 [Unit]
 Description=poplab nightly fleet repo sync (commit + guarded push)
-Documentation=file:///app/poplab/local81/README.md
-Documentation=file:///app/poplab/local81/repo-guard.sh
+Documentation=file:///app/poplab/shiftmule/README.md
+Documentation=file:///app/poplab/shiftmule/repo-guard.sh
 
 # No After=network-online.target here: that is a *system* target and a user
 # manager cannot order against it. The timer fires late at night on a machine
@@ -28,7 +28,7 @@ Documentation=file:///app/poplab/local81/repo-guard.sh
 # Do not fail noisily on a machine where the repo is not checked out (e.g. the
 # unit was copied to a second box). Missing path => the unit is simply skipped.
 ConditionPathIsDirectory=/app/poplab
-ConditionPathExists=/app/poplab/local81/playbooks/repo-sync.yml
+ConditionPathExists=/app/poplab/shiftmule/playbooks/repo-sync.yml
 
 [Service]
 Type=oneshot
@@ -45,12 +45,12 @@ Environment=QUASI_HOST=quasimodo.local
 Environment=QUASI_USER=%u
 EnvironmentFile=-%h/.config/poplab/repo-sync.env
 
-# --apply    : local81 opens no socket without it (CLAUDE.md rule 1).
+# --apply    : shiftmule opens no socket without it (CLAUDE.md rule 1).
 # --yes      : a timer has no tty, so an interactive `pause:` gate would hang
 #              until TimeoutStartSec kills it. The gate that actually protects
 #              a public push is repo-guard.sh inside the playbook — a non-zero
 #              exit code, which --yes cannot answer away.
-ExecStart=/app/poplab/bin/local81 run /app/poplab/local81/playbooks/repo-sync.yml \
+ExecStart=/app/poplab/bin/local81 run /app/poplab/shiftmule/playbooks/repo-sync.yml \
     --var QUASI_HOST=${QUASI_HOST} \
     --var QUASI_USER=${QUASI_USER} \
     --apply --yes

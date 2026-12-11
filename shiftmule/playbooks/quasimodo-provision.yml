@@ -1,4 +1,4 @@
-# Local81 playbook — bring quasimodo up to parity as a second agentic dev node.
+# ShiftMule playbook — bring quasimodo up to parity as a second agentic dev node.
 #
 # UNVERIFIED AT AUTHORING TIME: quasimodo's distribution was not known when this
 # playbook was written, so it DETECTS the package manager at runtime rather than

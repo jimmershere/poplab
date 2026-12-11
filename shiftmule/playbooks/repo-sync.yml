@@ -1,6 +1,6 @@
-# Local81 playbook — commit and push every quasimodo-resident fleet repo to origin.
+# ShiftMule playbook — commit and push every quasimodo-resident fleet repo to origin.
 #
-# This is what the nightly timer runs (local81/systemd/). It is unattended, which
+# This is what the nightly timer runs (shiftmule/systemd/). It is unattended, which
 # is exactly why the publish gate matters: a secret committed at 2pm would other-
 # wise be published at 3am with nobody watching. repo-guard.sh runs in the same
 # shell command as the push, and a repo that fails the gate is SKIPPED, not pushed.
@@ -14,7 +14,7 @@
 # passing silently.
 #
 # poplab itself is not here: its master copy is on the controller (pop-os), which
-# runs no sshd. It is pushed from there — see local81/README.md, Publishing.
+# runs no sshd. It is pushed from there — see shiftmule/README.md, Publishing.
 name: repo-sync
 description: Nightly. Commit and push the quasimodo fleet repos, each gated by repo-guard.
 hosts:
@@ -49,7 +49,7 @@ tasks:
           fi
         fi
 
-        NO_COLOR=1 /app/poplab/local81/repo-guard.sh "$d" --{{ visibility }} >/tmp/guard-$r.txt 2>&1
+        NO_COLOR=1 /app/poplab/shiftmule/repo-guard.sh "$d" --{{ visibility }} >/tmp/guard-$r.txt 2>&1
         g=$?
         if [ "$g" -eq 1 ]; then
           skipped="$skipped $r(BLOCKED-credentials)"; rc=1; cd /; continue

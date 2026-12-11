@@ -106,18 +106,18 @@ tno "unknown command rejected" env NO_COLOR=1 ./bin/poplab bogus-command
 t   "--only filters"          bash -c 'NO_COLOR=1 ./bin/poplab plan --only 30 --yes | grep -q "30 · memory"'
 tno "--skip filters"          bash -c 'NO_COLOR=1 ./bin/poplab plan --skip 30 --yes | grep -q "30 · memory"'
 
-echo "local81"
+echo "shiftmule"
 t "bin/local81 is executable"  test -x bin/local81
-t "local81 --help"             env NO_COLOR=1 ./bin/local81 --help
-for p in local81/playbooks/*.yml; do
-  t "local81 lint $(basename "$p")" env NO_COLOR=1 ./bin/local81 lint "$p"
+t "shiftmule --help"             env NO_COLOR=1 ./bin/local81 --help
+for p in shiftmule/playbooks/*.yml; do
+  t "shiftmule lint $(basename "$p")" env NO_COLOR=1 ./bin/local81 lint "$p"
 done
-t "local81 smoke suite"        bash tests/local81-smoke.sh
-t "repo-guard is executable"   test -x local81/repo-guard.sh
+t "shiftmule smoke suite"        bash tests/shiftmule-smoke.sh
+t "repo-guard is executable"   test -x shiftmule/repo-guard.sh
 t "repo-guard smoke suite"     bash tests/repo-guard-smoke.sh
 
 echo "docs"
-for d in README.md CLAUDE.md docs/research/01-pop-os-24.04.md docs/research/02-ryzen-6800h-radeon-680m.md docs/research/03-memory-io-dev.md local81/README.md; do
+for d in README.md CLAUDE.md docs/research/01-pop-os-24.04.md docs/research/02-ryzen-6800h-radeon-680m.md docs/research/03-memory-io-dev.md shiftmule/README.md; do
   t "$d exists" test -s "$d"
 done
 

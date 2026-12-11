@@ -5,10 +5,10 @@
 #   Local81 (this file, 1,195 lines)  ->  ShiftMule  https://github.com/jimmershere/shiftmule
 #
 # This shim keeps every existing invocation working unchanged —
-#   bin/local81 run   local81/playbooks/fleet-audit.yml --var K=V [--apply] [--yes]
-#   bin/local81 lint  local81/playbooks/*.yml
-#   bin/local81 hosts local81/playbooks/fleet-sync.yml
-# — including the systemd unit in local81/systemd/, which hardcodes this path.
+#   bin/local81 run   shiftmule/playbooks/fleet-audit.yml --var K=V [--apply] [--yes]
+#   bin/local81 lint  shiftmule/playbooks/*.yml
+#   bin/local81 hosts shiftmule/playbooks/fleet-sync.yml
+# — including the systemd unit in shiftmule/systemd/, which hardcodes this path.
 #
 # The contract is the same one bin/poplab keeps (CLAUDE.md rule 1): DRY RUN IS THE
 # DEFAULT. Without --apply nothing is executed and no socket is opened.

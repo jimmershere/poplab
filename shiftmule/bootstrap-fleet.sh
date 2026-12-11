@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# local81/bootstrap-fleet.sh — one-shot enrolment of the pop-os + quasimodo pair.
+# shiftmule/bootstrap-fleet.sh — one-shot enrolment of the pop-os + quasimodo pair.
 #
 #   bootstrap-fleet.sh                 dry run: print exactly what would change
 #   bootstrap-fleet.sh --apply         commit the changes
@@ -179,8 +179,8 @@ fi
 
 # ------------------------------------------------------------------ steps 4/5 --
 SUDOERS_LINE="$FLEET_USER ALL=(ALL) NOPASSWD: ALL"
-SUDOERS_BODY="# Installed by poplab local81/bootstrap-fleet.sh
-# Grants passwordless sudo so Local81 playbooks can run unattended.
+SUDOERS_BODY="# Installed by poplab shiftmule/bootstrap-fleet.sh
+# Grants passwordless sudo so ShiftMule playbooks can run unattended.
 # Remove this file to revert: sudo rm $SUDOERS_FILE
 $SUDOERS_LINE"
 
@@ -314,7 +314,7 @@ if [[ -f "$CFG" ]] && grep -qE "^Host .*\b$QNAME\b" "$CFG"; then
   skip "$CFG already has a $QNAME stanza"
 elif (( APPLY )); then
   touch "$CFG"; chmod 600 "$CFG"
-  { [[ -s "$CFG" ]] && printf '\n'; printf '# poplab fleet — added by local81/bootstrap-fleet.sh\n%s\n' "$STANZA"; } >> "$CFG"
+  { [[ -s "$CFG" ]] && printf '\n'; printf '# poplab fleet — added by shiftmule/bootstrap-fleet.sh\n%s\n' "$STANZA"; } >> "$CFG"
   ok "appended $QNAME stanza to $CFG"
 else
   dry "append to $CFG:"; printf '%s\n' "${C_DIM}$STANZA${C_RST}"
@@ -330,7 +330,7 @@ if (( APPLY )); then
     && ok "/app writable on $QNAME" || fail "/app writable on $QNAME"
   sudo -n true 2>/dev/null && ok "passwordless sudo on $(hostname)" || fail "passwordless sudo on $(hostname)"
   command -v rsync >/dev/null && ssh "${SSH_OPTS[@]}" -i "$KEY" "$FLEET_USER@$QHOST" "command -v rsync >/dev/null" 2>/dev/null \
-    && ok "rsync present on both ends" || warn "rsync missing on one end — Local81 sync tasks will fail"
+    && ok "rsync present on both ends" || warn "rsync missing on one end — ShiftMule sync tasks will fail"
 else
   info "dry run — nothing was changed. Re-run with --apply to commit."
 fi
@@ -341,9 +341,9 @@ if (( N_FAIL == 0 )); then
     ok "${C_BLD}fleet bootstrap complete: $QNAME enrolled as $FLEET_USER${C_RST}"
   else
     ok "${C_BLD}dry run clean — target account on $QNAME is $FLEET_USER${C_RST}"
-    info "commit it with: ./local81/bootstrap-fleet.sh --apply"
+    info "commit it with: ./shiftmule/bootstrap-fleet.sh --apply"
   fi
-  if (( APPLY )); then info "next: bin/local81 run local81/playbooks/fleet-audit.yml"; fi
+  if (( APPLY )); then info "next: shiftmule run shiftmule/playbooks/fleet-audit.yml"; fi
 else
   err "${C_BLD}$N_FAIL step(s) failed${C_RST} — see above"
 fi

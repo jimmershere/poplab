@@ -1,4 +1,4 @@
-# Local81 playbook — pull quasimodo-originated work back to the controller.
+# ShiftMule playbook — pull quasimodo-originated work back to the controller.
 #
 # DIRECTION MATTERS. The venture projects were created on quasimodo and exist
 # nowhere else. fleet-sync.yml pushes pop-os -> quasimodo with `delete: true`;

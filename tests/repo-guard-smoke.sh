@@ -6,7 +6,7 @@
 set -o errexit -o nounset -o pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-GUARD="$ROOT/local81/repo-guard.sh"
+GUARD="$ROOT/shiftmule/repo-guard.sh"
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP:?}"' EXIT
 
