@@ -31,7 +31,7 @@ data, and think before adding fleet detail (usernames, sudoers lines, key paths)
 
 ```
 bin/poplab             dispatcher: audit | plan | apply | verify | soak | rollback | runs
-bin/local81            ShiftMule runner: run | lint | hosts. Python 3 + PyYAML. Dry run by default.
+shiftmule (on PATH)    the fleet runner, installed separately: run | lint | hosts | ping | exec. Dry run by default.
 lib/common.sh          logging, dry-run, backup/manifest, idempotent writes, detection
 scripts/NN-*.sh        modules, run in numeric order; each sources lib/common.sh
 docs/research/         sourced findings — the "why" behind every knob
@@ -71,7 +71,7 @@ sudo ./bin/poplab rollback       # confirm it undoes cleanly
 - Branch per chunk, PR per session. Keep `docs/` current in the same PR as the code.
 - After each merge: security/compliance pass, check for circular reasoning and
   hallucinated facts against `docs/research/`, update documentation.
-- ShiftMule playbooks in `shiftmule/` orchestrate apply/verify across hosts. `bin/local81`
+- ShiftMule playbooks in `shiftmule/` orchestrate apply/verify across hosts. `shiftmule`
   is the runner; it treats **every** remote command as a mutation and refuses to open a
   socket without `--apply`, which is rule 1 applied to the orchestrator.
 - **End every session by pushing.** Each fleet repo you touched gets committed and

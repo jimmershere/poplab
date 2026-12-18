@@ -176,8 +176,8 @@ journalctl --user -u poplab-repo-sync.service -n 200
 
 ## The runner
 
-`bin/local81` executes these playbooks. It is Python 3 (PyYAML is the only
-dependency, `apt install python3-yaml`) and needs `ssh` and `rsync` on the
+[ShiftMule](https://github.com/jimmershere/shiftmule) executes these playbooks. It is
+installed separately (the `shiftmule` command) and needs `ssh` and `rsync` on the
 controller. Nothing is installed on the target — that is what agentless means.
 
 ```
@@ -243,7 +243,7 @@ because the wrap is `sudo -n bash -c '<the whole thing>'`.
 
 `{{ ... }}` only. There are no `{% ... %}` statement blocks and Jinja2 is not a
 dependency: expressions are tokenised and parsed into an AST by a ~150-line
-recursive-descent parser in `bin/local81`, and `eval()` is never called on
+recursive-descent parser inside ShiftMule, and `eval()` is never called on
 playbook input.
 
 Supported: names and dotted attributes (`{{ run_id.stdout }}`), string/number/
