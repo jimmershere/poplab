@@ -107,10 +107,10 @@ t   "--only filters"          bash -c 'NO_COLOR=1 ./bin/poplab plan --only 30 --
 tno "--skip filters"          bash -c 'NO_COLOR=1 ./bin/poplab plan --skip 30 --yes | grep -q "30 · memory"'
 
 echo "shiftmule"
-t "bin/local81 is executable"  test -x bin/local81
-t "shiftmule --help"             env NO_COLOR=1 ./bin/local81 --help
+t "shiftmule is installed"     command -v shiftmule
+t "shiftmule --help"             env NO_COLOR=1 shiftmule --help
 for p in shiftmule/playbooks/*.yml; do
-  t "shiftmule lint $(basename "$p")" env NO_COLOR=1 ./bin/local81 lint "$p"
+  t "shiftmule lint $(basename "$p")" env NO_COLOR=1 shiftmule lint "$p"
 done
 t "shiftmule smoke suite"        bash tests/shiftmule-smoke.sh
 t "repo-guard is executable"   test -x shiftmule/repo-guard.sh

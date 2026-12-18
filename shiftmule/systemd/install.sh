@@ -233,8 +233,8 @@ info "target:   $UNIT_DIR"
 info "playbook: /app/poplab/shiftmule/playbooks/repo-sync.yml"
 info "runs as:  $LINGER_USER   (user unit — needs this account's gh token and SSH key)"
 
-if [[ ! -x /app/poplab/bin/local81 ]]; then
-  warn "/app/poplab/bin/local81 is not executable here — the unit hardcodes that path"
+if [[ ! -x "$HOME/.local/bin/shiftmule" ]]; then
+  warn "$HOME/.local/bin/shiftmule is missing — the unit runs that binary (install ShiftMule first)"
 fi
 if [[ ! -f /app/poplab/shiftmule/playbooks/repo-sync.yml ]]; then
   warn "/app/poplab/shiftmule/playbooks/repo-sync.yml does not exist yet"
